@@ -4,8 +4,9 @@ import shutil
 import os
 from os.path import exists
 from pathlib import Path
-# פונקציה שבודקת את תיקיית staged_file ומכניסה לשם את כל הקבצים ששונו עם כל הבדיקות
+
 def add_to_stage(file_name, staged_path='.wit/staged_file'):
+    """פונקציה שבודקת את תיקיית staged_file ומכניסה לשם את כל הקבצים ששונו עם כל הבדיקות"""
     print(file_name)
     if not os.path.exists('.wit'):
         print("You need to initialize the repository first")
@@ -50,7 +51,7 @@ def is_file_changed(file_name):
         print("The file is in the .witignore file")
         return False
     if os.path.exists(f'.wit/staged_file/{file_name}'):
-        return not if_files_equal(file_name, '.wit/staged_file/file_name')
+        return not if_files_equal(file_name, f'.wit/staged_file/{file_name}')
 
     with open('.wit/commits/head.txt', 'r') as head_file:
         head_commit = head_file.read().strip()

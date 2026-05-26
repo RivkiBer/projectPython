@@ -17,6 +17,157 @@
 #     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
 #         details_file.write(f"Date: {datetime.datetime.now()}\n")
 #         details_file.write(f"Message: {message}\n")
+
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
+#     commit_id = get_commit_id()
+#     print(commit_id)
+#     os.makedirs(f".wit/commits/{commit_id}/files", exist_ok=True)
+#     source = '.wit/staged_file'
+#     dest = fr".wit/commits/{commit_id}/files"
+#     shutil.copytree(source, dest)
+#     os.makedirs(f".wit/commits/{commit_id}/details.txt")
+#     with open(f".wit/commits/{commit_id}/details.txt", "w") as details_file:
+#         details_file.write(f"Date: {datetime.datetime.now()}\n")
+#         details_file.write(f"Message: {message}\n")
 #
 #
 # def get_commit_id():

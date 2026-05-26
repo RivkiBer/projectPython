@@ -7,6 +7,7 @@ from status import show_status
 import checkout as checkout_module
 
 def commits():
+    """commit"""
     commit_module.create_commit(r"C:\שנה ב תכנות\פייתון\wit_project\projectPython\wit")
 
 
