@@ -18,7 +18,7 @@ from fastapi import FastAPI, File, UploadFile
 from typing import List
 
 from analyzer import analyze_pushed_files
-
+from graphes import generate_all_graphs
 app = FastAPI()
 
 
@@ -38,7 +38,6 @@ async def get_alerts(files: list[UploadFile] = File(...)):
 
     try:
         analysis_result = analyze_pushed_files(files)
-
         return {
             "status": "success",
             "total_issues": len(analysis_result["issues"]),
@@ -60,6 +59,7 @@ async def analyze(files: List[UploadFile] = File(...)):
 
     try:
         analysis_result = analyze_pushed_files(files)
+        graphs_paths = generate_all_graphs(analysis_result)
 
         return {
             "status": "success",
@@ -69,7 +69,7 @@ async def analyze(files: List[UploadFile] = File(...)):
                 "total_functions": len(analysis_result["function_lengths"])
             },
             "issues": analysis_result["issues"],
-            "function_lengths": analysis_result["function_lengths"]
+            "graphs": graphs_paths  # כאן אנחנו מחזירים את נתיבי הגרפים שהיא יצרה
         }
 
     except Exception as e:
