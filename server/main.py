@@ -4,8 +4,6 @@ from analyzer import analyze_project_efficiently
 
 
 def main():
-    # 1. הגדר את הנתיב המלא לתיקייה שאתה רוצה לבדוק
-    # (השתמש בקידומת 'r' לפני המחרוזת כדי שפייתון יתעלם מלוכסנים הפוכים בווינדוס)
     target_directory = r"C:\שנה ב תכנות\webapi\פרויקט מורחב\projectPython\wit\wit.py"
 
     print(f"🚀 מתחיל סריקה של התיקייה: {target_directory}")
