@@ -1,0 +1,7 @@
+(
+echo __pycache__/
+echo *.pyc
+echo *.png
+echo .idea/
+echo wit/
+) > .gitignore
