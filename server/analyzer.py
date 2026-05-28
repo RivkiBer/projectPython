@@ -112,7 +112,7 @@ def analyze_pushed_files(files: list) -> dict:
             for node in ast.walk(tree):
                 # 2. בדיקות לפונקציות
                 if isinstance(node, ast.FunctionDef):
-                    func_length = node.end_lineno - node.lineno
+                    func_length = node.end_lineno - node.lineno+1
                     function_lengths.append(func_length)  # נתון לגרף
 
                     if func_length > 20:
