@@ -5,23 +5,56 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f7235e3-2278-45ec-8c06-7c8bc549bb56" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/server/graphes.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/analyzer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/function_histogram.png" beforeDir="false" afterPath="$PROJECT_DIR$/server/function_histogram.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/graphes.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/graphes.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/server/server.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/server.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/test1.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/test2.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/server/test_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/test_client.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/test_file.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="CopilotChats">
+    <option name="panelChat">
+      <chat>
+        <option name="activeSessionId" value="9d07a874-482f-4054-b6f0-9850602edd8b" />
+        <option name="sessions">
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="c6fbf4b9-4d4d-4000-9470-97fa9b37352a" />
+            <option name="modeId" value="Agent" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="status" value="Stopped" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="9d07a874-482f-4054-b6f0-9850602edd8b" />
+            <option name="modeId" value="Agent" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+        </option>
+        <option name="type" value="PANEL" />
+      </chat>
+    </option>
+  </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
+      <entry key="_C:/שנה ב תכנות/פייתון/חלק ב/פרויקט מורחב עם גרפים/projectPython" value="3EMa6fDUF7TeoCfseiiribcYnGb" />
       <entry key="_C:/שנה ב תכנות/פייתון/חלק ב/פרויקט מורחב/projectPython" value="39itKjdpeS7ZanHvTmCTFAxG7z0" />
     </persistenceIdMap>
+  </component>
+  <component name="CopilotUserSelectedModel">
+    <selectedModels>
+      <entry key="agent-panel" value="Auto" />
+      <entry key="chat-panel" value="Auto" />
+    </selectedModels>
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -39,17 +72,31 @@
     &quot;assignee&quot;: &quot;chanyrubinsky&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://chanyrubinsky@github.com/RivkiBer/projectPython.git&quot;,
-    &quot;accountId&quot;: &quot;87109348-5e8f-48ab-9a65-cb475f533584&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/RivkiBer/projectPython.git",
+    "accountId": "87109348-5e8f-48ab-9a65-cb475f533584"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 1
 }</component>
   <component name="ProjectId" id="39itKjdpeS7ZanHvTmCTFAxG7z0" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="modeId" value="Ask" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="LOCAL" />
+      </template>
+    </option>
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -63,8 +110,9 @@
     "Python.wit.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "analyze",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "C:/שנה ב תכנות/פייתון/wit_project/projectPython/wit",
     "settings.editor.selected.configurable": "preferences.pluginManager"
   }

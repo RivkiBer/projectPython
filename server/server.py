@@ -14,6 +14,7 @@
 #
 #     # מחזירים מילון (שיהפוך אוטומטית ל-JSON)
 #     return {"status": "success", "processed_files": results}
+import asyncio
 from fastapi import FastAPI, File, UploadFile
 from typing import List
 
@@ -37,7 +38,7 @@ async def get_alerts(files: list[UploadFile] = File(...)):
     """
 
     try:
-        analysis_result = analyze_pushed_files(files)
+        analysis_result = await asyncio.to_thread(analyze_pushed_files, files)
         return {
             "status": "success",
             "total_issues": len(analysis_result["issues"]),
@@ -58,9 +59,8 @@ async def analyze(files: List[UploadFile] = File(...)):
     """
 
     try:
-        analysis_result = analyze_pushed_files(files)
-        graphs_paths = generate_all_graphs(analysis_result)
-
+        analysis_result = await asyncio.to_thread(analyze_pushed_files, files)
+        graphs_paths = await asyncio.to_thread(generate_all_graphs, analysis_result)
         return {
             "status": "success",
             "summary": {
