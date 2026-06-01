@@ -96,18 +96,15 @@ def test_scenario_2_messy_code():
 
     url = f"{URL_BASE}/analyze"
 
-    f1 = open("clean_code.py", "rb")
-    f2 = open("spaghetti_code.py", "rb")
+    with open("clean_code.py", "rb") as f1, \
+            open("spaghetti_code.py", "rb") as f2:
 
-    files = [
-        ("files", ("clean_code.py", f1, "text/x-python")),
-        ("files", ("spaghetti_code.py", f2, "text/x-python")),
-    ]
+        files = [
+            ("files", ("clean_code.py", f1, "text/x-python")),
+            ("files", ("spaghetti_code.py", f2, "text/x-python")),
+        ]
 
-    response = requests.post(url, files=files)
-
-    f1.close()
-    f2.close()
+        response = requests.post(url, files=files)
 
     if response.status_code == 200:
         res_json = response.json()

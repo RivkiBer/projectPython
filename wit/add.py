@@ -14,7 +14,7 @@ def add_to_stage(file_name, staged_path='.wit/staged_file'):
 
     if os.path.basename('.'):
         print("gggggggggggggggggg")
-        src = r'C:\שנה ב תכנות\פייתון\wit_project\projectPython\wit'
+        src = r'C:\Users\PC\Desktop\projectPython\wit'
         dest = staged_path
         skip = ['.wit']
         shutil.copytree(src, dest, ignore=shutil.ignore_patterns(*skip), dirs_exist_ok=True)

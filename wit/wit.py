@@ -5,32 +5,38 @@ import commit as commit_module
 import init as init_module
 from status import show_status
 import checkout as checkout_module
+import push as push_module
+
 
 def commits():
     """commit"""
-    commit_module.create_commit(r"C:\שנה ב תכנות\פייתון\wit_project\projectPython\wit")
+    commit_module.create_commit(r"C:\Users\PC\Desktop\projectPython\wit")
 
-
-#שולח לדף COMMIT
 
 def status():
+    """הצגת סטטוס של הקבצים"""
     show_status()
-    #שולח לדף STATUS
 
 
 def checkout():
-    checkout_module.move_checkout('a588ac1e',r"C:\שנה ב תכנות\פייתון\wit_project\projectPython\wit")
-    #שולח לדף CHECKOUT
-
+    """checkout לקומיט מסוים"""
+    checkout_module.move_checkout('a588ac1e', r"C:\Users\PC\Desktop\projectPython\wit")
 
 
 def init():
-    init_module.create_init(r"C:\שנה ב תכנות\פייתון\wit_project\projectPython\wit")
-    #שולח לדף INIT
+    """אתחול wit"""
+    init_module.create_init(r"C:\Users\PC\Desktop\projectPython\wit")
 
-###
+
 def add():
-    add_module.add_to_stage(r"C:\שנה ב תכנות\פייתון\wit_project\projectPython\wit\.")
+    """הוספת קבצים ל-stage"""
+    add_module.add_to_stage(r"C:\Users\PC\Desktop\projectPython\wit")
 
 
-status()
+def push():
+    """push עם ניתוח קוד"""
+    push_module.push()
+
+
+if __name__ == "__main__":
+    status()
