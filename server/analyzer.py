@@ -63,41 +63,56 @@
 #     return all_issues
 import ast
 import re
+import  os
 
-
-def analyze_pushed_files(files: list) -> dict:
+def analyze_pushed_files(target_path: str) -> dict:
     """
-    מקבלת רשימת קבצים שהגיעו מהרשת (FastAPI),
-    ומחזירה דיקשנרי עם כל הנתונים הנדרשים לדרישות (שגיאות ונתונים לגרפים).
+    מקבלת נתיב לתיקייה או קובץ במחשב,
+    ומחזירה דיקשנרי עם כל השגיאות ונתוני הגרפים.
     """
     all_issues = []
-    function_lengths = []  # נשמור בשביל הגרף (היסטוגרמה) בהמשך
+    files_to_scan = []
+    function_lengths = []  # נשמור בשביל הגרף (היסטוגרמה)
 
-    for file in files:
-        if not file.filename.endswith('.py'):
-            continue
+    # 1. שלב האיסוף: הופכים את הקלט לרשימת קבצים אחידה
+    if os.path.isfile(target_path) and target_path.endswith('.py'):
+        files_to_scan.append(target_path)
+    elif os.path.isdir(target_path):
+        for root, dirs, files in os.walk(target_path):
+            for root, dirs, files in os.walk(target_path):
+                dirs[:] = [
+                    d for d in dirs
+                    if d not in ['.wit', '.git', '__pycache__']
+                ]
+            for file in files:
+                if file.endswith('.py'):
+                    files_to_scan.append(os.path.join(root, file))
+    else:
+        print(f"⚠️ הנתיב {target_path} אינו תקין או שאינו קובץ פייתון.")
+        return {"issues": all_issues, "function_lengths": function_lengths}
 
-        # קריאה ישירות מה-RAM והמרה לטקסט
-        # קריאה ישירות מה-RAM והמרה לטקסט
-        content = file.file.read()
-
-        # מחזיר את הסמן להתחלה (למקרה שישתמשו שוב בקובץ)
-        file.file.seek(0)
-
+    # 2. שלב הניתוח: מעבר על כל הקבצים שנמצאו במחשב
+    for file_path in files_to_scan:
+        file_name = os.path.basename(file_path)
         try:
-            source_code = content.decode("utf-8")
-
+            with open(file_path, "r", encoding="utf-8") as f:
+                source_code = f.read()
         except UnicodeDecodeError:
             all_issues.append({
-                "file": file.filename,
+                "file": file_name,
                 "type": "Encoding Error",
                 "msg": "הקובץ אינו בקידוד UTF-8"
             })
-
+            continue
+        except Exception as e:
+            all_issues.append({
+                "file": file_name,
+                "type": "File Error",
+                "msg": f"שגיאה בקריאת הקובץ: {e}"
+            })
             continue
 
-        file_name = file.filename
-        # 1. בדיקת אורך קובץ
+        # בדיקת אורך קובץ
         lines = source_code.splitlines()
         if len(lines) > 200:
             all_issues.append({"file": file_name, "type": "File Length", "msg": "קובץ מעל 200 שורות"})
@@ -105,14 +120,14 @@ def analyze_pushed_files(files: list) -> dict:
         try:
             tree = ast.parse(source_code, filename=file_name)
 
-            # משתנים שנצטרך לעקוב אחריהם בשביל בדיקת משתנים שלא שומשו
+            # משתנים למעקב אחר משתנים שלא שומשו
             assigned_variables = set()
             used_variables = set()
 
             for node in ast.walk(tree):
-                # 2. בדיקות לפונקציות
+                # בדיקות לפונקציות
                 if isinstance(node, ast.FunctionDef):
-                    func_length = node.end_lineno - node.lineno+1
+                    func_length = node.end_lineno - node.lineno + 1
                     function_lengths.append(func_length)  # נתון לגרף
 
                     if func_length > 20:
@@ -123,18 +138,17 @@ def analyze_pushed_files(files: list) -> dict:
                         all_issues.append({"file": file_name, "type": "Missing Docstring",
                                            "msg": f"לפונקציה '{node.name}' חסר תיעוד"})
 
-                # 3. איסוף משתנים (לבדיקת Unused)
+                # איסוף משתנים (לבדיקת Unused ועברית)
                 elif isinstance(node, ast.Name):
                     if isinstance(node.ctx, ast.Store):
                         assigned_variables.add(node.id)
-                        # בונוס: בדיקת עברית במעמד ההשמה
                         if re.search(r'[\u0590-\u05fe]', node.id):
                             all_issues.append(
                                 {"file": file_name, "type": "Hebrew Variable", "msg": f"המשתנה '{node.id}' מכיל עברית"})
                     elif isinstance(node.ctx, ast.Load):
                         used_variables.add(node.id)
 
-            # 4. בדיקת משתנים שלא שומשו (היו בהשמה אך לא בקריאה)
+            # בדיקת משתנים שלא שומשו
             unused = assigned_variables - used_variables
             for var in unused:
                 all_issues.append(
